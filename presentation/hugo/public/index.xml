@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ASE 230 Project 2 – Documentation on ASE 230 Project 2 Docs</title>
+    <link>http://localhost:1313/</link>
+    <description>Recent content in ASE 230 Project 2 – Documentation on ASE 230 Project 2 Docs</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>API Endpoints</title>
+      <link>http://localhost:1313/api/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/api/</guid>
+      <description>This project exposes a JSON REST API under the /api prefix.&#xA;Base URL (when running locally): http://127.0.0.1:8000/api&#xA;Authentication Register – POST /users Registers a new user account.&#xA;Request JSON:&#xA;{ &amp;ldquo;username&amp;rdquo;: &amp;ldquo;alice&amp;rdquo;, &amp;ldquo;password&amp;rdquo;: &amp;ldquo;secret123&amp;rdquo; }&#xA;Response JSON (example):&#xA;{ &amp;ldquo;id&amp;rdquo;: 1 }&#xA;Login – POST /login Logs in an existing user and returns a bearer token.&#xA;Request JSON:&#xA;{ &amp;ldquo;username&amp;rdquo;: &amp;ldquo;alice&amp;rdquo;, &amp;ldquo;password&amp;rdquo;: &amp;ldquo;secret123&amp;rdquo; } Response JSON (example):&#xA;{ &amp;ldquo;token&amp;rdquo;: &amp;ldquo;2|DIUmNQG41jLhtHn5nBWDcJxcIXwcaYFMpZgNG08Kfce9838a&amp;rdquo; }</description>
+    </item>
+    <item>
+      <title>Database Schema</title>
+      <link>http://localhost:1313/database/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/database/</guid>
+      <description>The application uses a MySQL 8 database named project2. The schema is managed with Laravel migrations.&#xA;Users Table The users table stores login accounts:&#xA;id – integer, primary key, auto-increment. username – string, unique, used to log in. password – string, hashed password. created_at – timestamp. updated_at – timestamp. Passwords are stored using Laravel&amp;rsquo;s hashing functions (bcrypt).&#xA;Items Table The items table stores items owned by users:&#xA;id – integer, primary key, auto-increment.</description>
+    </item>
+    <item>
+      <title>Docker Setup</title>
+      <link>http://localhost:1313/docker/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docker/</guid>
+      <description>For this project, I run the Laravel API and MySQL database inside Docker containers using docker-compose.&#xA;The docker-compose.yml file is stored in the code directory of the project.&#xA;Services App Service (app) Runs PHP 8.3 and Laravel. Mounts the laravel-app source code into the container. Exposes port 8000 on the host. Environment variables (inside the container) point Laravel to the MySQL container:&#xA;DB_HOST = db DB_DATABASE = project2 DB_USERNAME = root DB_PASSWORD = rootpass Database Service (db) Uses the official mysql:8.</description>
+    </item>
+    <item>
+      <title>Testing the API</title>
+      <link>http://localhost:1313/testing/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/testing/</guid>
+      <description>To test the REST API, I use a shell script named curl_tests.sh in the code/tests directory. It runs a sequence of curl commands against the Laravel API running in Docker.&#xA;Starting the Containers Before running the tests, I start the containers from the code directory: cd code docker compose up -d&#xA;Then I run the database migrations inside the app container: docker compose exec app php artisan migrate &amp;ndash;force&#xA;Running the Test Script From the code directory: .</description>
+    </item>
+  </channel>
+</rss>

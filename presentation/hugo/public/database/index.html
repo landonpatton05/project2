@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8" />
+  <title>Database Schema - ASE230 Project 2 Docs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+      color: #222;
+    }
+    header {
+      background: #222;
+      color: #fff;
+      padding: 1rem;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.3rem;
+    }
+    nav a {
+      color: #fff;
+      margin-right: 1rem;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    main {
+      max-width: 900px;
+      margin: 1.5rem auto;
+      background: #fff;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      border-radius: 4px;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #666;
+      padding: 1rem 0 2rem 0;
+    }
+    pre {
+      background: #f0f0f0;
+      padding: 0.75rem;
+      overflow-x: auto;
+      border-radius: 3px;
+      font-size: 0.9rem;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+      font-size: 0.9rem;
+    }
+    h1, h2, h3 {
+      margin-top: 1.2rem;
+    }
+    a {
+      color: #0366d6;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ASE230 Project 2 – Documentation</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/api/">API</a>
+      <a href="/docker/">Docker</a>
+      <a href="/database/">Database</a>
+      <a href="/testing/">Testing</a>
+    </nav>
+  </header>
+  <main>
+    
+  <article>
+    <h1>Database Schema</h1>
+    <p>The application uses a MySQL 8 database named <code>project2</code>. The schema is managed with Laravel migrations.</p>
+<hr>
+<h2 id="users-table">Users Table</h2>
+<p>The <code>users</code> table stores login accounts:</p>
+<ul>
+<li><code>id</code> – integer, primary key, auto-increment.</li>
+<li><code>username</code> – string, unique, used to log in.</li>
+<li><code>password</code> – string, hashed password.</li>
+<li><code>created_at</code> – timestamp.</li>
+<li><code>updated_at</code> – timestamp.</li>
+</ul>
+<p>Passwords are stored using Laravel&rsquo;s hashing functions (bcrypt).</p>
+<hr>
+<h2 id="items-table">Items Table</h2>
+<p>The <code>items</code> table stores items owned by users:</p>
+<ul>
+<li><code>id</code> – integer, primary key, auto-increment.</li>
+<li><code>owner_id</code> – integer, foreign key to <code>users.id</code>.</li>
+<li><code>title</code> – string, short title.</li>
+<li><code>description</code> – text, description of the item.</li>
+<li><code>price</code> – decimal field representing the item price.</li>
+<li><code>created_at</code> – timestamp.</li>
+<li><code>updated_at</code> – timestamp.</li>
+</ul>
+<p>Each item belongs to exactly one user (its owner).</p>
+<hr>
+<h2 id="personal-access-tokens">Personal Access Tokens</h2>
+<p>Laravel Sanctum uses a <code>personal_access_tokens</code> table to store tokens:</p>
+<ul>
+<li><code>id</code> – primary key.</li>
+<li><code>tokenable_id</code>, <code>tokenable_type</code> – polymorphic relation to the user.</li>
+<li><code>name</code> – token name.</li>
+<li><code>token</code> – hashed token value.</li>
+<li><code>created_at</code>, <code>updated_at</code>.</li>
+</ul>
+<p>These tokens are returned by the <code>/login</code> endpoint and used as bearer tokens for protected API routes.</p>
+<hr>
+<h2 id="creating-the-schema-with-migrations">Creating the Schema with Migrations</h2>
+<p>After the Docker containers are running, I run migrations inside the app container:</p>
+<p>cd code
+docker compose up -d
+docker compose exec app php artisan migrate &ndash;force
+This creates all the necessary tables inside the MySQL database running in the db container.</p>
+
+  </article>
+
+  </main>
+  <footer>
+    ASE230 Project 2 &mdash; Laravel + Docker + MySQL
+  </footer>
+</body>
+</html>

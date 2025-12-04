@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8" />
+  <title>API Endpoints - ASE230 Project 2 Docs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+      color: #222;
+    }
+    header {
+      background: #222;
+      color: #fff;
+      padding: 1rem;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.3rem;
+    }
+    nav a {
+      color: #fff;
+      margin-right: 1rem;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    main {
+      max-width: 900px;
+      margin: 1.5rem auto;
+      background: #fff;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      border-radius: 4px;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #666;
+      padding: 1rem 0 2rem 0;
+    }
+    pre {
+      background: #f0f0f0;
+      padding: 0.75rem;
+      overflow-x: auto;
+      border-radius: 3px;
+      font-size: 0.9rem;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+      font-size: 0.9rem;
+    }
+    h1, h2, h3 {
+      margin-top: 1.2rem;
+    }
+    a {
+      color: #0366d6;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ASE230 Project 2 – Documentation</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/api/">API</a>
+      <a href="/docker/">Docker</a>
+      <a href="/database/">Database</a>
+      <a href="/testing/">Testing</a>
+    </nav>
+  </header>
+  <main>
+    
+  <article>
+    <h1>API Endpoints</h1>
+    <p>This project exposes a JSON REST API under the <code>/api</code> prefix.</p>
+<p>Base URL (when running locally):
+http://127.0.0.1:8000/api</p>
+<p><strong>Authentication</strong>
+Register – POST /users
+Registers a new user account.</p>
+<p>Request JSON:</p>
+<p>{
+&ldquo;username&rdquo;: &ldquo;alice&rdquo;,
+&ldquo;password&rdquo;: &ldquo;secret123&rdquo;
+}</p>
+<p>Response JSON (example):</p>
+<p>{
+&ldquo;id&rdquo;: 1
+}</p>
+<p><strong>Login</strong> – POST /login
+Logs in an existing user and returns a bearer token.</p>
+<p>Request JSON:</p>
+<p>{
+&ldquo;username&rdquo;: &ldquo;alice&rdquo;,
+&ldquo;password&rdquo;: &ldquo;secret123&rdquo;
+}
+Response JSON (example):</p>
+<p>{
+&ldquo;token&rdquo;: &ldquo;2|DIUmNQG41jLhtHn5nBWDcJxcIXwcaYFMpZgNG08Kfce9838a&rdquo;
+}</p>
+<p>After login, the client must include this token in the Authorization header on protected endpoints:</p>
+<p>Authorization: Bearer <!-- raw HTML omitted --></p>
+<p><strong>Item Endpoints</strong>
+Most item endpoints require a valid bearer token in the header:</p>
+<p>Authorization: Bearer <!-- raw HTML omitted --></p>
+<p>Some read-only endpoints may be public (like listing and searching items).</p>
+<p><strong>List Items</strong> – GET /items
+Returns a list of all items.</p>
+<p>Example response:</p>
+<p>[
+{
+&ldquo;id&rdquo;: 1,
+&ldquo;owner_id&rdquo;: 2,
+&ldquo;title&rdquo;: &ldquo;Test Item&rdquo;,
+&ldquo;description&rdquo;: &ldquo;from curl&rdquo;,
+&ldquo;price&rdquo;: &ldquo;5.50&rdquo;,
+&ldquo;created_at&rdquo;: &ldquo;2025-12-04T03:19:43.000000Z&rdquo;,
+&ldquo;owner&rdquo;: &ldquo;alice20217&rdquo;
+}
+]</p>
+<p><strong>Get Single Item</strong> – GET /items/{id}
+Returns one item by its ID.</p>
+<p>Example:</p>
+<p>GET /api/items/1</p>
+<p>Example response:</p>
+<p>{
+&ldquo;id&rdquo;: 1,
+&ldquo;owner_id&rdquo;: 2,
+&ldquo;title&rdquo;: &ldquo;Test Item&rdquo;,
+&ldquo;description&rdquo;: &ldquo;from curl&rdquo;,
+&ldquo;price&rdquo;: &ldquo;5.50&rdquo;,
+&ldquo;created_at&rdquo;: &ldquo;2025-12-04T03:19:43.000000Z&rdquo;,
+&ldquo;owner&rdquo;: &ldquo;alice20217&rdquo;
+}</p>
+<p><strong>Create Item</strong> – POST /items (protected)
+Creates a new item for the authenticated user.</p>
+<p>Headers:</p>
+<p>Authorization: Bearer <!-- raw HTML omitted -->
+Content-Type: application/json</p>
+<p>Request JSON:</p>
+<p>{
+&ldquo;title&rdquo;: &ldquo;Test Item&rdquo;,
+&ldquo;description&rdquo;: &ldquo;from curl&rdquo;,
+&ldquo;price&rdquo;: 5.50
+}</p>
+<p>Response JSON (example):</p>
+<p>{
+&ldquo;id&rdquo;: 1
+}</p>
+<p><strong>Update Item</strong> – PUT /items/{id} (protected)
+Updates an existing item that belongs to the authenticated user.</p>
+<p>Headers:</p>
+<p>Authorization: Bearer <!-- raw HTML omitted -->
+Content-Type: application/json</p>
+<p>Request JSON:</p>
+<p>{
+&ldquo;title&rdquo;: &ldquo;Updated Item&rdquo;,
+&ldquo;description&rdquo;: &ldquo;new desc&rdquo;,
+&ldquo;price&rdquo;: 10.00
+}</p>
+<p>Example response:</p>
+<p>{
+&ldquo;message&rdquo;: &ldquo;updated&rdquo;
+}</p>
+<p><strong>Delete Item</strong> – DELETE /items/{id} (protected)
+Deletes an existing item that belongs to the authenticated user.</p>
+<p>Headers:</p>
+<p>Authorization: Bearer <!-- raw HTML omitted --></p>
+<p>Example response:</p>
+<p>{
+&ldquo;message&rdquo;: &ldquo;deleted&rdquo;
+}</p>
+<p><strong>Search Items</strong> – GET /items/search?q=Updated
+Searches for items by a query string in the title or description.</p>
+<p>Example:</p>
+<p>GET /api/items/search?q=Updated</p>
+<p>Example response:</p>
+<p>[
+{
+&ldquo;id&rdquo;: 1,
+&ldquo;owner_id&rdquo;: 2,
+&ldquo;title&rdquo;: &ldquo;Updated Item&rdquo;,
+&ldquo;description&rdquo;: &ldquo;new desc&rdquo;,
+&ldquo;price&rdquo;: &ldquo;10.00&rdquo;,
+&ldquo;created_at&rdquo;: &ldquo;2025-12-04T03:19:43.000000Z&rdquo;,
+&ldquo;owner&rdquo;: &ldquo;alice20217&rdquo;
+}
+]</p>
+<p><strong>Error Responses</strong>
+Common error cases:</p>
+<p>401 / 403 – missing or invalid bearer token.</p>
+<p>404 – item or endpoint not found.</p>
+<p>422 – invalid input (validation failed).</p>
+<p>The API responds with JSON error messages in these cases.</p>
+
+  </article>
+
+  </main>
+  <footer>
+    ASE230 Project 2 &mdash; Laravel + Docker + MySQL
+  </footer>
+</body>
+</html>

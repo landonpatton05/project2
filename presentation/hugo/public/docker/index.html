@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8" />
+  <title>Docker Setup - ASE230 Project 2 Docs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+      color: #222;
+    }
+    header {
+      background: #222;
+      color: #fff;
+      padding: 1rem;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.3rem;
+    }
+    nav a {
+      color: #fff;
+      margin-right: 1rem;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    main {
+      max-width: 900px;
+      margin: 1.5rem auto;
+      background: #fff;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      border-radius: 4px;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #666;
+      padding: 1rem 0 2rem 0;
+    }
+    pre {
+      background: #f0f0f0;
+      padding: 0.75rem;
+      overflow-x: auto;
+      border-radius: 3px;
+      font-size: 0.9rem;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+      font-size: 0.9rem;
+    }
+    h1, h2, h3 {
+      margin-top: 1.2rem;
+    }
+    a {
+      color: #0366d6;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ASE230 Project 2 – Documentation</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/api/">API</a>
+      <a href="/docker/">Docker</a>
+      <a href="/database/">Database</a>
+      <a href="/testing/">Testing</a>
+    </nav>
+  </header>
+  <main>
+    
+  <article>
+    <h1>Docker Setup</h1>
+    <p>For this project, I run the Laravel API and MySQL database inside Docker containers using <code>docker-compose</code>.</p>
+<p>The <code>docker-compose.yml</code> file is stored in the <code>code</code> directory of the project.</p>
+<hr>
+<h2 id="services">Services</h2>
+<h3 id="app-service-app">App Service (<code>app</code>)</h3>
+<ul>
+<li>Runs PHP 8.3 and Laravel.</li>
+<li>Mounts the <code>laravel-app</code> source code into the container.</li>
+<li>Exposes port <strong>8000</strong> on the host.</li>
+</ul>
+<p>Environment variables (inside the container) point Laravel to the MySQL container:</p>
+<ul>
+<li><code>DB_HOST = db</code></li>
+<li><code>DB_DATABASE = project2</code></li>
+<li><code>DB_USERNAME = root</code></li>
+<li><code>DB_PASSWORD = rootpass</code></li>
+</ul>
+<h3 id="database-service-db">Database Service (<code>db</code>)</h3>
+<ul>
+<li>Uses the official <code>mysql:8.0</code> image.</li>
+<li>Sets <code>MYSQL_ROOT_PASSWORD</code> and <code>MYSQL_DATABASE</code>.</li>
+<li>Exposes port <strong>3307</strong> on the host mapped to <strong>3306</strong> inside the container.</li>
+<li>Uses a named volume called <code>db_data</code> to persist database files.</li>
+</ul>
+<hr>
+<h2 id="basic-docker-commands">Basic Docker Commands</h2>
+<p>From the <code>code</code> directory:</p>
+<h3 id="build-and-start-containers">Build and Start Containers</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cd code
+</span></span><span style="display:flex;"><span>docker compose up -d
+</span></span><span style="display:flex;"><span>This will:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Start the MySQL container <span style="color:#f92672">(</span>project2_db<span style="color:#f92672">)</span>.
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Start the Laravel app container <span style="color:#f92672">(</span>project2_app<span style="color:#f92672">)</span>.
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Run Laravel Migrations in the Container
+</span></span><span style="display:flex;"><span>docker compose exec app php artisan migrate --force
+</span></span><span style="display:flex;"><span>This command runs all Laravel migrations inside the app container, creating tables in the MySQL database running in the db container.
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Check Running Containers
+</span></span><span style="display:flex;"><span>docker compose ps
+</span></span><span style="display:flex;"><span>You should see both project2_app and project2_db listed as <span style="color:#e6db74">&#34;Up&#34;</span>.
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Stop Containers
+</span></span><span style="display:flex;"><span>docker compose down
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>To also remove volumes <span style="color:#f92672">(</span>and wipe the database<span style="color:#f92672">)</span> during development:
+</span></span><span style="display:flex;"><span>docker compose down -v
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Accessing the API
+</span></span><span style="display:flex;"><span>When the containers are running, the API is available at:
+</span></span><span style="display:flex;"><span>http://127.0.0.1:8000/api
+</span></span><span style="display:flex;"><span>All of the curl tests and the HTML client use this base URL.
+</span></span></code></pre></div>
+  </article>
+
+  </main>
+  <footer>
+    ASE230 Project 2 &mdash; Laravel + Docker + MySQL
+  </footer>
+</body>
+</html>
